@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>守望先锋 · 英雄皮肤图鉴</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ow-orange: #F99E1A;
+    --ow-blue: #1ABDE0;
+    --bg: #0E1117;
+    --bg2: #161B27;
+    --bg3: #1E2535;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text1: #F0F2F8;
+    --text2: #8A92A8;
+    --text3: #5A6278;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text1);
+    font-family: 'Noto Sans SC', sans-serif;
+    min-height: 100vh;
+  }
+  /* ── page bg pattern ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(249,158,26,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(26,189,224,0.06) 0%, transparent 50%);
+    pointer-events: none; z-index: 0;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; position: relative; z-index: 1; }
+
+  /* ── header ── */
+  .ow-header {
+    display: flex; align-items: center; gap: 18px;
+    padding: 40px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .ow-logo {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--ow-orange);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 0 24px rgba(249,158,26,0.35);
+  }
+  .ow-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--text1); letter-spacing: 3px;
+  }
+  .ow-subtitle { font-size: 12px; color: var(--text3); margin-top: 3px; letter-spacing: 1px; }
+  .header-count {
+    margin-left: auto;
+    font-size: 13px; color: var(--text3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── filter ── */
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .filter-btn {
+    padding: 6px 16px; border-radius: 20px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text2); font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--ow-orange); color: var(--ow-orange); }
+  .filter-btn.active { background: var(--ow-orange); color: #fff; border-color: var(--ow-orange); font-weight: 500; }
+
+  /* ── grid ── */
+  .skins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 16px;
+  }
+  .skin-card {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    overflow: hidden; cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .skin-card:hover {
+    border-color: var(--ow-orange);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(249,158,26,0.15);
+  }
+  .skin-art {
+    width: 100%; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 68px; line-height: 1;
+    position: relative;
+  }
+  .skin-info {
+    padding: 10px 12px 13px;
+    border-top: 1px solid var(--border);
+  }
+  .skin-hero-name {
+    font-size: 11px; color: var(--text3);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    margin-bottom: 2px;
+  }
+  .skin-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px; font-weight: 600; color: var(--text1);
+    letter-spacing: 0.5px;
+  }
+  .skin-meta {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-top: 7px;
+  }
+  .skin-rarity {
+    font-size: 11px; font-weight: 500;
+    padding: 2px 9px; border-radius: 10px;
+  }
+  .rarity-legendary { background: rgba(255,200,50,0.15); color: #FFD060; border: 1px solid rgba(255,200,50,0.25); }
+  .rarity-epic      { background: rgba(180,100,255,0.15); color: #C87AFF; border: 1px solid rgba(180,100,255,0.25); }
+  .rarity-rare      { background: rgba(60,160,255,0.15);  color: #60B8FF; border: 1px solid rgba(60,160,255,0.25); }
+  .rarity-common    { background: rgba(255,255,255,0.06); color: var(--text2); border: 1px solid var(--border); }
+  .skin-cost {
+    font-size: 12px; color: var(--text3);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .coin-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--ow-orange);
+    display: inline-block; flex-shrink: 0;
+  }
+
+  /* ── detail overlay ── */
+  .detail-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 200; padding: 20px;
+    backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .detail-overlay.open { opacity: 1; pointer-events: auto; }
+  .detail-card {
+    background: var(--bg2);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border2);
+    max-width: 480px; width: 100%;
+    overflow: hidden;
+    transform: scale(0.95);
+    transition: transform 0.2s;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  }
+  .detail-overlay.open .detail-card { transform: scale(1); }
+  .detail-art {
+    width: 100%; height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 90px; line-height: 1;
+    position: relative;
+  }
+  .detail-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer; color: #fff; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+  .detail-close:hover { background: rgba(0,0,0,0.7); }
+  .detail-body { padding: 22px 24px 24px; }
+  .detail-hero { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; }
+  .detail-title { font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700; color: var(--text1); margin-bottom: 12px; }
+  .detail-divider { height: 1px; background: var(--border); margin-bottom: 14px; }
+  .detail-desc { font-size: 14px; color: var(--text2); line-height: 1.75; margin-bottom: 18px; }
+  .detail-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .detail-tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border2); color: var(--text3); }
+  .detail-footer { display: flex; align-items: center; gap: 12px; }
+  .detail-price {
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; color: var(--ow-orange);
+  }
+  .detail-price .coin-dot { width: 12px; height: 12px; }
+  .detail-rarity { flex: 1; }
+  .empty-state {
+    text-align: center; padding: 60px 20px;
+    color: var(--text3); font-size: 15px;
+  }
+  .empty-icon { font-size: 40px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="ow-header">
+    <div class="ow-logo">OW</div>
+    <div>
+      <div class="ow-title">英雄皮肤图鉴</div>
+      <div class="ow-subtitle">OVERWATCH HERO SKINS GALLERY</div>
+    </div>
+    <div class="header-count" id="headerCount"></div>
+  </header>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-filter="all">全部</button>
+    <button class="filter-btn" data-filter="tank">重装</button>
+    <button class="filter-btn" data-filter="damage">输出</button>
+    <button class="filter-btn" data-filter="support">支援</button>
+    <button class="filter-btn" data-filter="legendary">传说级</button>
+    <button class="filter-btn" data-filter="epic">史诗级</button>
+  </div>
+
+  <div class="skins-grid" id="skinsGrid"></div>
+</div>
+
+<!-- detail panel -->
+<div class="detail-overlay" id="detailOverlay" onclick="handleOverlayClick(event)">
+  <div class="detail-card" id="detailCard">
+    <div class="detail-art" id="detailArt">
+      <button class="detail-close" onclick="closeDetail()">✕</button>
+      <span id="detailEmoji"></span>
+    </div>
+    <div class="detail-body">
+      <div class="detail-hero" id="detailHero"></div>
+      <div class="detail-title" id="detailTitle"></div>
+      <div class="detail-divider"></div>
+      <div class="detail-desc" id="detailDesc"></div>
+      <div class="detail-tags" id="detailTags"></div>
+      <div class="detail-footer">
+        <div class="detail-price"><span class="coin-dot"></span><span id="detailCost"></span></div>
+        <div class="detail-rarity" id="detailRarity"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const skins = [
+  { hero:"莱因哈特", role:"tank", emoji:"🛡️",
+    bg:"linear-gradient(135deg,#1E2E4A,#3A5080)",
+    name:"斗士", rarity:"legendary", cost:3000,
+    desc:"身披古代日耳曼战士铠甲，莱因哈特化身为中世纪的钢铁骑士，战锤上刻满了古老的符文，每一次冲锋都是对传统骑士精神的致敬。",
+    tags:["2016赛季","限定活动","国际版"]},
+  { hero:"源氏", role:"damage", emoji:"🗡️",
+    bg:"linear-gradient(135deg,#0E2A1A,#1E5A2A)",
+    name:"龙神", rarity:"legendary", cost:3000,
+    desc:"源氏脱去赛博装甲，化身东方传说中的金龙神，每一击都伴随着金色龙焰轨迹，终极技能如龙神降世般震撼人心。",
+    tags:["农历新年","2018赛季","特效皮肤"]},
+  { hero:"麦克雷", role:"damage", emoji:"🤠",
+    bg:"linear-gradient(135deg,#3A2010,#7A3A10)",
+    name:"亡灵猎手", rarity:"epic", cost:1000,
+    desc:"西部荒原的传奇赏金猎人，斗篷上绣着骷髅图案，黑色宽檐帽遮住了那双锐利的眼神，六发左轮在月光下散发着冰冷的寒光。",
+    tags:["万圣节惊魂","季节性","限定"]},
+  { hero:"天使", role:"support", emoji:"👼",
+    bg:"linear-gradient(135deg,#2A2050,#504090)",
+    name:"魔女", rarity:"legendary", cost:3000,
+    desc:"守望先锋最受欢迎的限定皮肤之一。天使化身万圣节女巫，治疗光束变为紫色魔法光芒，扫把取代了翅膀成为新的飞行道具。",
+    tags:["万圣节惊魂","2017年","经典限定"]},
+  { hero:"D.Va", role:"tank", emoji:"🎮",
+    bg:"linear-gradient(135deg,#3A0A30,#802050)",
+    name:"学生服", rarity:"epic", cost:1000,
+    desc:"来自釜山的电竞少女换上了可爱的学生制服，机甲也被涂装成了粉色校园风格，驾驶舱里摆满了可爱的周边手办。",
+    tags:["常规上架","活动皮肤","粉色系"]},
+  { hero:"猎空", role:"damage", emoji:"⚡",
+    bg:"linear-gradient(135deg,#081830,#103080)",
+    name:"极光", rarity:"legendary", cost:3000,
+    desc:"猎空沉浸在极地极光的壮丽色彩中，全身流动着蓝绿色的极光粒子特效，脉冲手枪的弹道如北极光般绚烂。",
+    tags:["圣诞节活动","2019赛季","粒子特效"]},
+  { hero:"路霸", role:"tank", emoji:"🏍️",
+    bg:"linear-gradient(135deg,#2A1A08,#5A3A10)",
+    name:"荒野骑士", rarity:"epic", cost:1000,
+    desc:"来自澳大利亚荒原的摩托骑手，皮革夹克和铁链装饰彰显着废土世界的粗犷风格，钩爪被改造成了锈迹斑斑的报废零件。",
+    tags:["常规上架","废土系","澳洲主题"]},
+  { hero:"安娜", role:"support", emoji:"🎯",
+    bg:"linear-gradient(135deg,#0A1A28,#185060)",
+    name:"法老之眼", rarity:"legendary", cost:3000,
+    desc:"安娜回溯到古埃及时代，化身为法老的秘密卫士，狙击枪变为镶嵌宝石的古埃及权杖，睡眠镖变为古老的诅咒符文。",
+    tags:["古埃及","2017年","传说特效"]},
+  { hero:"士兵76", role:"damage", emoji:"🎖️",
+    bg:"linear-gradient(135deg,#102010,#205020)",
+    name:"传奇英雄", rarity:"rare", cost:250,
+    desc:"换上金色星条旗配色的战术套装，象征着守望先锋昔日辉煌岁月中的荣耀与牺牲，重型脉冲步枪镀上了一层金色涂装。",
+    tags:["稀有品质","常规上架","爱国主题"]},
+  { hero:"卢西奥", role:"support", emoji:"🎧",
+    bg:"linear-gradient(135deg,#082818,#107830)",
+    name:"世界杯DJ", rarity:"epic", cost:1000,
+    desc:"全球最热DJ卢西奥穿上了世界杯主题的音乐外套，音响炸弹变为绿色霓虹爆炸，滑轮鞋在赛场上留下荧光轨迹。",
+    tags:["世界杯","2018年","音乐主题"]},
+  { hero:"禅雅塔", role:"support", emoji:"🔮",
+    bg:"linear-gradient(135deg,#180A30,#401860)",
+    name:"月华", rarity:"legendary", cost:3000,
+    desc:"禅雅塔化身月宫中的神秘修行者，调和之球变为闪烁的月光结晶，终极技能如满月升起般笼罩整个战场。",
+    tags:["农历新年","2020年","月亮主题"]},
+  { hero:"末日铁拳", role:"tank", emoji:"👊",
+    bg:"linear-gradient(135deg,#200808,#500A0A)",
+    name:"末日骑士", rarity:"legendary", cost:3000,
+    desc:"身披暗黑骑士铠甲，末日铁拳从未来战场而来，每一拳都带着末日般的震撼力量，火箭拳套上雕刻着古老的诅咒文字。",
+    tags:["万圣节","2021年","暗黑系"]},
+];
+
+const rarityLabel = { legendary:'传说', epic:'史诗', rare:'稀有', common:'普通' };
+const rarityClass  = { legendary:'rarity-legendary', epic:'rarity-epic', rare:'rarity-rare', common:'rarity-common' };
+
+let activeFilter = 'all';
+
+function filterSkins() {
+  return skins.filter(s => {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'legendary') return s.rarity === 'legendary';
+    if (activeFilter === 'epic') return s.rarity === 'epic';
+    return s.role === activeFilter;
+  });
+}
+
+function renderGrid() {
+  const filtered = filterSkins();
+  document.getElementById('headerCount').textContent = filtered.length + ' / ' + skins.length + ' 款皮肤';
+  const grid = document.getElementById('skinsGrid');
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">🎭</div>暂无符合条件的皮肤</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(s => {
+    const idx = skins.indexOf(s);
+    return `<div class="skin-card" onclick="openDetail(${idx})">
+      <div class="skin-art" style="background:${s.bg}">${s.emoji}</div>
+      <div class="skin-info">
+        <div class="skin-hero-name">${s.hero}</div>
+        <div class="skin-name">${s.name}</div>
+        <div class="skin-meta">
+          <span class="skin-rarity ${rarityClass[s.rarity]}">${rarityLabel[s.rarity]}</span>
+          <span class="skin-cost"><span class="coin-dot"></span>${s.cost}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openDetail(idx) {
+  const s = skins[idx];
+  document.getElementById('detailArt').style.background = s.bg;
+  document.getElementById('detailEmoji').textContent = s.emoji;
+  document.getElementById('detailHero').textContent = s.hero + '  ·  ' + {tank:'重装英雄',damage:'输出英雄',support:'支援英雄'}[s.role];
+  document.getElementById('detailTitle').textContent = s.name;
+  document.getElementById('detailDesc').textContent = s.desc;
+  document.getElementById('detailTags').innerHTML = s.tags.map(t => `<span class="detail-tag">${t}</span>`).join('');
+  document.getElementById('detailCost').textContent = s.cost.toLocaleString() + ' 金币';
+  document.getElementById('detailRarity').innerHTML = `<span class="skin-rarity ${rarityClass[s.rarity]}">${rarityLabel[s.rarity]}级</span>`;
+  document.getElementById('detailOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail() {
+  document.getElementById('detailOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('detailOverlay')) closeDetail();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+document.getElementById('filterBar').addEventListener('click', e => {
+  if (!e.target.classList.contains('filter-btn')) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  activeFilter = e.target.dataset.filter;
+  renderGrid();
+});
+
+renderGrid();
+</script>
+</body>
+</html>
